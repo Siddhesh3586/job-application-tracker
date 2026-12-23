@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerTrack — Job Application Tracker | Har application, ek jagah</title>
+<meta name="description" content="CareerTrack is a premium job application tracker: pipeline from wishlist to offer, follow-up reminders, response-rate insights, search, filters and CSV export. Sample data labelled, data stays in your browser.">
+<meta property="og:title" content="CareerTrack — Job Application Tracker">
+<meta property="og:description" content="Har application, ek jagah. Pipeline, follow-ups, interviews and offers — tracked beautifully, saved only in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3D3E'/%3E%3Cpath d='M18 44V30M32 44V20M46 44V26' stroke='%23F2B33D' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="hero reveal">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>CareerTrack</span><span class="pill">Job Application Tracker</span></div>
+  <h1>Har application,<br><em>ek jagah.</em></h1>
+  <p class="sub">Wishlist se offer tak — har company, har interview, har follow-up, ek saaf pipeline mein. Koi spreadsheet nahi, koi bhoolna nahi.</p>
+  <div class="hero-actions">
+    <button class="btn primary" id="addBtn" type="button">+ Nayi application</button>
+    <button class="btn ghost" id="sampleBtn" type="button">Sample data dekho</button>
+  </div>
+  <p class="note" id="dataNote">Sample applications dikh rahi hain — apni add karte hi ye tumhara personal tracker ban jayega. Data sirf is browser mein rehta hai, koi login nahi.</p>
+</header>
+
+<main>
+  <section class="stats reveal" aria-label="Summary">
+    <div class="stat"><b data-count id="statTotal">0</b><span>Total applications</span></div>
+    <div class="stat"><b data-count id="statInterview">0</b><span>Interview stage</span></div>
+    <div class="stat"><b data-count id="statOffer">0</b><span>Offers</span></div>
+    <div class="stat"><b><span data-count id="statRate">0</span>%</b><span>Response rate</span></div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="funnelTitle">
+    <div class="panel-head"><h2 id="funnelTitle">Pipeline funnel</h2><span class="muted">Har stage mein kitni applications</span></div>
+    <div id="funnel" class="funnel"></div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="followTitle">
+    <div class="panel-head"><h2 id="followTitle">Follow-up queue</h2><span class="muted" id="followHint">Aaj aur overdue wale pehle</span></div>
+    <div id="followList" class="follow-list"></div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="listTitle">
+    <div class="panel-head wrap">
+      <h2 id="listTitle">Applications</h2>
+      <div class="tools">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Company ya role khojo…" aria-label="Search applications"></label>
+        <select id="sort" aria-label="Sort applications">
+          <option value="follow">Follow-up pehle</option>
+          <option value="recent">Sabse nayi pehle</option>
+          <option value="company">Company A–Z</option>
+          <option value="salary">Salary zyada pehle</option>
+        </select>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+    <p class="showing" id="showing" aria-live="polite"></p>
+    <div id="cards" class="cards"></div>
+    <div id="empty" class="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">🧭</div>
+      <h3>Yahan kuch nahi mila</h3>
+      <p>Search ya filter badal ke dekho — ya ek nayi application add karo, pipeline yahin se shuru hoti hai.</p>
+      <button class="btn primary" type="button" data-add>+ Nayi application</button>
+    </div>
+  </section>
+
+  <section class="panel reveal" aria-labelledby="insightTitle">
+    <div class="panel-head"><h2 id="insightTitle">Insights</h2><span class="muted">Tumhare data se, andaza nahi</span></div>
+    <div id="insights" class="insights"></div>
+    <div class="export-row">
+      <button class="btn ghost" id="csvBtn" type="button">CSV download</button>
+      <button class="btn ghost" id="copyBtn" type="button">Summary copy karo</button>
+      <button class="btn danger-ghost" id="clearBtn" type="button">Sab saaf karo</button>
+    </div>
+  </section>
+</main>
+
+<footer>CareerTrack · Sample data labelled hai · Tumhara data sirf localStorage mein, kahin upload nahi hota.</footer>
+
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form id="form" method="dialog">
+    <div class="dialog-head"><h2 id="editorTitle">Nayi application</h2><button class="icon-btn" type="button" id="closeBtn" aria-label="Close">✕</button></div>
+    <input type="hidden" id="fId">
+    <label>Company *<input id="fCompany" required maxlength="60" placeholder="e.g. TechNova"></label>
+    <label>Role *<input id="fRole" required maxlength="70" placeholder="e.g. Front-End Developer"></label>
+    <div class="grid2">
+      <label>Status<select id="fStatus"></select></label>
+      <label>Source<select id="fSource"><option>LinkedIn</option><option>Internshala</option><option>Naukri</option><option>Company website</option><option>Referral</option><option>Wellfound</option><option>Other</option></select></label>
+      <label>Location<input id="fLocation" maxlength="40" placeholder="Mumbai / Remote"></label>
+      <label>Salary (₹ LPA)<input id="fSalary" type="number" min="0" step="0.1" placeholder="6"></label>
+      <label>Applied date<input id="fApplied" type="date"></label>
+      <label>Next follow-up<input id="fFollow" type="date"></label>
+    </div>
+    <label>Job link<input id="fLink" type="url" placeholder="https://…"></label>
+    <label>Notes<textarea id="fNotes" rows="3" maxlength="300" placeholder="HR ka naam, interview round, kuch bhi yaad rakhna ho…"></textarea></label>
+    <p class="form-error" id="formError" role="alert"></p>
+    <div class="dialog-actions"><button class="btn ghost" type="button" id="cancelBtn">Cancel</button><button class="btn primary" type="submit">Save karo</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
