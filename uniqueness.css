@@ -1,0 +1,190 @@
+/* UNIQUE IDENTITY: Pipeline Railway — application stages as stations.
+   Departure-board dark strip with amber mono, station-signboard hero,
+   track line with station dots, funnel as route map, cards as train
+   tickets with perforated stub + mono ticket numbers, signal dots,
+   square corners, ticket-tag buttons. Override layer only. */
+
+:root{
+  --ink:#1c1e20;--muted:#5c6066;--paper:#e9e7df;--card:#fdfcf8;
+  --teal:#14161a;--teal2:#1c7a3d;--amber:#f5a800;--coral:#d43a2a;
+  --line:#c9c5b8;--board:#14161a;--signal-g:#1c9d4d;--signal-a:#f5a800;
+  --signal-r:#d43a2a;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+body{
+  font-family:"Helvetica Neue",Arial,ui-sans-system,system-ui,sans-serif;
+  background:var(--paper);
+  background-image:repeating-linear-gradient(90deg,transparent 0 118px,rgba(28,30,32,.045) 118px 120px);
+}
+.grain{opacity:.18}
+
+/* ---- hero: station signboard, left aligned ---- */
+.hero{
+  position:relative;background:var(--card);border:2px solid var(--ink);
+  border-bottom:8px solid var(--ink);margin-top:22px;
+  padding:0 26px 34px;box-shadow:8px 8px 0 rgba(28,30,32,.14);
+}
+/* departure-board strip: near-black, amber mono */
+.brand{
+  margin:0 -26px;padding:12px 26px;background:var(--board);color:var(--amber);
+  font-family:var(--mono);text-transform:uppercase;letter-spacing:.18em;font-size:15px;
+}
+.logo{border-radius:0;background:transparent;border:1.5px solid var(--amber);width:34px;height:34px;padding:7px}
+.logo i{border-radius:0;background:var(--amber)}
+.pill{
+  border-radius:0;background:transparent;border:1px solid var(--amber);
+  color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+}
+h1{
+  font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:30px 0 14px;
+}
+h1 em{color:var(--signal-g);font-style:normal;box-shadow:inset 0 -.14em 0 var(--amber)}
+.sub{color:var(--muted)}
+.note{font-family:var(--mono);font-size:12.5px}
+/* track line with station dots under the hero */
+.hero::after{
+  content:"";position:absolute;left:26px;right:26px;bottom:14px;height:12px;
+  background:
+    radial-gradient(circle at 6px 6px,var(--card) 3px,var(--ink) 3.5px,var(--ink) 5.5px,transparent 6px) 0 0/25% 12px repeat-x,
+    linear-gradient(var(--ink),var(--ink)) 0 5px/100% 2px no-repeat;
+}
+
+/* ---- buttons: ticket tags, not pills ---- */
+.btn,.small-btn,.chip{
+  border-radius:0;font-family:var(--mono);text-transform:uppercase;
+  letter-spacing:.08em;font-size:13px;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+}
+.btn.primary{background:var(--board);color:var(--amber);box-shadow:4px 4px 0 rgba(28,30,32,.25)}
+.btn.primary::after{display:none}
+.btn.ghost{background:var(--card);border:2px solid var(--ink)}
+.btn.danger-ghost{border:2px solid var(--signal-r);color:var(--signal-r)}
+.btn:hover,.chip:hover,.small-btn:hover{transform:translate(-1px,-1px)}
+.btn:active{transform:translate(2px,2px)}
+.small-btn{background:var(--card);border:1.5px solid var(--ink);font-size:12px}
+.small-btn.advance{background:var(--amber);border-color:var(--ink);color:var(--ink)}
+.small-btn.danger{color:var(--signal-r);border-color:var(--signal-r)}
+a.small-btn{color:var(--ink)}
+
+/* ---- stats: departure-board tiles ---- */
+.stat{
+  border-radius:0;background:var(--board);border:2px solid var(--board);
+  box-shadow:5px 5px 0 rgba(28,30,32,.18);color:#f4f1e6;
+}
+.stat b{font-family:var(--mono);color:var(--amber);letter-spacing:.02em}
+.stat span{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:#b9bcc2}
+
+/* ---- panels: timetable boards ---- */
+.panel{
+  border-radius:0;border:2px solid var(--ink);background:var(--card);
+  box-shadow:6px 6px 0 rgba(28,30,32,.12);
+}
+.panel-head{border-bottom:2px dashed var(--line);padding-bottom:12px}
+h2{
+  font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;letter-spacing:.06em;font-size:25px;
+}
+h2::before{
+  content:"";display:inline-block;width:11px;height:11px;border-radius:50%;
+  background:var(--signal-g);border:2px solid var(--ink);margin-right:10px;
+}
+.muted{font-family:var(--mono);font-size:12px}
+
+/* ---- funnel: route map along a rail line ---- */
+.funnel-row{font-family:var(--mono);text-transform:uppercase;font-size:12.5px;letter-spacing:.06em}
+.funnel-row>span:first-child::before{
+  content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:var(--card);border:2.5px solid var(--ink);margin-right:8px;vertical-align:-1px;
+}
+.funnel-row>span:last-child{
+  font-weight:900;border:1.5px solid var(--ink);text-align:center;padding:1px 0;background:#fff;
+}
+.track{
+  height:14px;border-radius:0;border:1.5px solid var(--ink);overflow:hidden;
+  background:repeating-linear-gradient(90deg,#d8d3c4 0 10px,#b9b3a0 10px 13px);
+}
+.fill{border-radius:0}
+
+/* ---- follow-ups: timetable rows with signal due tags ---- */
+.follow{border-radius:0;background:#fff;border:1.5px solid var(--ink);border-left:8px solid var(--amber)}
+.follow small{font-family:var(--mono);font-size:12px}
+.due{border-radius:0;font-family:var(--mono);text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.due::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:currentColor}
+.due.over{background:#fbe7e3;color:var(--signal-r)}
+.due.today{background:#fdf0d2;color:#8a5d00}
+.due.soon{background:#e2f2e6;color:var(--signal-g)}
+
+/* ---- tools + filters: station tags ---- */
+.search,.tools select{border-radius:0;background:#fff;border:2px solid var(--ink);font-family:var(--mono);font-size:13px}
+.chip{background:#fff;border:1.5px solid var(--ink)}
+.chip[aria-pressed="true"]{background:var(--board);color:var(--amber);border-color:var(--board)}
+.showing{font-family:var(--mono);font-size:12px}
+
+/* ---- cards: train tickets with perforated stub ---- */
+.cards{counter-reset:tkt}
+.card{
+  position:relative;border-radius:0;border:2px solid var(--ink);
+  background:linear-gradient(180deg,#fffef9,#f7f4ea);
+  padding:18px 18px 30px 42px;counter-increment:tkt;
+  animation:trainIn .55s cubic-bezier(.22,1,.36,1) both;
+}
+.card::before{ /* perforated stub edge + punched holes */
+  content:"";position:absolute;top:0;bottom:0;left:26px;width:0;
+  border-left:2px dashed var(--line);
+}
+.card::after{ /* mono ticket number */
+  content:"TKT · CT-" counter(tkt,decimal-leading-zero);
+  position:absolute;right:14px;bottom:9px;font-family:var(--mono);
+  font-size:11px;letter-spacing:.14em;color:var(--muted);
+}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(28,30,32,.16)}
+@keyframes trainIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+.avatar{border-radius:0;font-family:var(--mono)}
+.card h3{text-transform:uppercase;letter-spacing:.03em;font-size:17px}
+.role{font-family:var(--mono);font-size:12.5px}
+.badge{
+  border-radius:0;font-family:var(--mono);text-transform:uppercase;
+  font-size:11px;letter-spacing:.08em;border:1.5px solid currentColor;
+}
+.badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px}
+.meta{font-family:var(--mono);font-size:12px}
+.notes{border-radius:0;background:#fff;border:1.5px dashed var(--line)}
+.empty-icon{filter:grayscale(1)}
+.empty h3{font-family:"Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+
+/* ---- insights: station notice boards ---- */
+.insight{border-radius:0;background:#fff;border:1.5px solid var(--ink);border-top:8px solid var(--board)}
+.insight b{font-family:var(--mono);font-size:20px}
+.insight span{font-size:13.5px}
+
+footer{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+
+/* ---- dialog + toast: ticket counter ---- */
+dialog{border-radius:0;border:2px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 rgba(28,30,32,.25)}
+dialog::backdrop{background:rgba(20,22,26,.6);backdrop-filter:none}
+.dialog-head h2::before{display:none}
+.icon-btn{border-radius:0;border:2px solid var(--ink)}
+label{text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-family:var(--mono)}
+label input,label select,label textarea{border-radius:0;border:1.5px solid var(--ink);font-family:inherit;text-transform:none;letter-spacing:0}
+.toast{
+  border-radius:0;background:var(--board);color:var(--amber);
+  font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:13px;
+  box-shadow:5px 5px 0 rgba(28,30,32,.3);
+}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* ---- motion: GSAP owns entrances; visible without JS ---- */
+.reveal{opacity:1;animation:none}
+
+@media(max-width:640px){
+  .grain{display:none} /* no heavy grain on mobile */
+  .hero{padding:0 18px 32px}
+  .brand{margin:0 -18px;padding:11px 18px;flex-wrap:wrap;row-gap:6px}
+  .hero::after{left:18px;right:18px}
+  .card{padding-left:38px}
+  .funnel-row{grid-template-columns:104px 1fr 30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1}
+}
